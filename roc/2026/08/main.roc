@@ -42,17 +42,16 @@ search = |parameters| {
 	seed_utf8 : List(U8)
 	seed_utf8 = parameters.seed.to_utf8()
 	
-	loop = |idx, c| {
-		if c == 0 return idx
+	loop = |idx| {
 		if idx <= seed_len idx else {
 			step = calc_step(idx - seed_len)
 			pos = calc_pos(step) + seed_len + 1
-			loop(step + pos + step - idx - 1, c - 1)
+			loop(step + pos + step - idx - 1)
 		}
 	}
 
 	result = (0.U64..<parameters.length).iter().map(|i| {
-		idx = loop(parameters.start + i, 10)
+		idx = loop(parameters.start + i)
 		seed_utf8.get(idx - 1).ok_or('?')
 	})
 
